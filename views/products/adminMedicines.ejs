@@ -1,0 +1,103 @@
+<%- layout('layouts/boilerplate') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Manage Medicines</h1>
+      <a
+        href="/admin/medicines/new"
+        class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+      >
+        + Add New Medicine
+      </a>
+    </div>
+
+    <!-- Medicines Table -->
+    <% if (medicines.length > 0) { %>
+      <div class="bg-white rounded-lg shadow overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Name</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Category</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Price</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Stock</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Reviews</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Status</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-800">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% medicines.forEach(medicine => { %>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="px-6 py-4">
+                  <p class="font-semibold text-gray-800"><%= medicine.name %></p>
+                  <p class="text-sm text-gray-600"><%= medicine.genericName %></p>
+                </td>
+                <td class="px-6 py-4 text-gray-700"><%= medicine.category %></td>
+                <td class="px-6 py-4 text-gray-800">₹<%= medicine.price %></td>
+                <td class="px-6 py-4">
+                  <span class="<%= medicine.stock > 0 ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold' %>">
+                    <%= medicine.stock %>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-gray-700"><%= medicine.totalComments %></td>
+                <td class="px-6 py-4">
+                  <% if (medicine.isAvailable) { %>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+                      Available
+                    </span>
+                  <% } else { %>
+                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">
+                      Unavailable
+                    </span>
+                  <% } %>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex gap-2">
+                    <a
+                      href="/medicines/<%= medicine._id %>"
+                      class="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
+                    >
+                      View
+                    </a>
+                    <a
+                      href="/admin/medicines/<%= medicine._id %>/edit"
+                      class="px-3 py-1 bg-yellow-600 text-white rounded text-sm hover:bg-yellow-700"
+                    >
+                      Edit
+                    </a>
+                    <form
+                      action="/admin/medicines/<%= medicine._id %>?_method=DELETE"
+                      method="POST"
+                      style="display: inline"
+                    >
+                      <button
+                        type="submit"
+                        class="px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
+                        onclick="return confirm('Are you sure?')"
+                      >
+                        Delete
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="bg-white rounded-lg shadow p-8 text-center">
+        <p class="text-gray-600 text-lg mb-4">No medicines found</p>
+        <a
+          href="/admin/medicines/new"
+          class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 inline-block"
+        >
+          Add Your First Medicine
+        </a>
+      </div>
+    <% } %>
+  </div>
+</div>

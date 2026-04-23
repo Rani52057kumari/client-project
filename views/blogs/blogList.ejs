@@ -1,0 +1,141 @@
+<%- layout('layouts/boilerplate') %>
+
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Our Blog</h1>
+      <p class="text-lg text-gray-600">
+        Health tips, wellness advice, and medicine information from our experts
+      </p>
+    </div>
+
+    <!-- Featured Blogs -->
+    <% if (featuredBlogs && featuredBlogs.length > 0) { %>
+      <div class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Featured</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <% featuredBlogs.forEach(featured => { %>
+            <a href="/blogs/<%= featured.slug %>" class="group">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+                <% if (featured.image) { %>
+                  <img
+                    src="<%= featured.image %>"
+                    alt="<%= featured.title %>"
+                    class="w-full h-40 object-cover group-hover:scale-105 transition"
+                  />
+                <% } %>
+                <div class="p-4">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">⭐ Featured</span>
+                    <span class="text-xs text-gray-500">
+                      <%= new Date(featured.createdAt).toLocaleDateString() %>
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-blue-600 line-clamp-2">
+                    <%= featured.title %>
+                  </h3>
+                  <p class="text-sm text-gray-600 mt-2 line-clamp-2"><%= featured.excerpt %></p>
+                </div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- Search & Filter -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+      <form method="GET" action="/blogs" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input
+            type="text"
+            name="search"
+            placeholder="Search blogs..."
+            value="<%= search %>"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <select
+            name="category"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">All Categories</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+          <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+            Search
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Blog List -->
+    <% if (blogs && blogs.length > 0) { %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <% blogs.forEach(blog => { %>
+          <a href="/blogs/<%= blog.slug %>" class="group">
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden">
+              <% if (blog.image) { %>
+                <img
+                  src="<%= blog.image %>"
+                  alt="<%= blog.title %>"
+                  class="w-full h-48 object-cover group-hover:scale-105 transition"
+                />
+              <% } %>
+              <div class="p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                    <%= blog.category %>
+                  </span>
+                  <span class="text-xs text-gray-500">
+                    <%= new Date(blog.createdAt).toLocaleDateString() %>
+                  </span>
+                  <span class="text-xs text-gray-500">👁 <%= blog.views || 0 %></span>
+                </div>
+
+                <h3 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2 group-hover:text-blue-600">
+                  <%= blog.title %>
+                </h3>
+
+                <p class="text-gray-600 text-sm mb-3 line-clamp-2"><%= blog.excerpt %></p>
+
+                <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                  <span class="text-xs text-gray-600">
+                    By <%= blog.author ? blog.author.name : blog.authorName %>
+                  </span>
+                  <span class="text-xs text-blue-600 font-semibold">
+                    <%= blog.comments ? blog.comments.length : 0 %> comments
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+
+      <!-- Pagination -->
+      <% if (totalPages > 1) { %>
+        <div class="flex justify-center gap-2">
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <% if (i === currentPage) { %>
+              <span class="px-4 py-2 bg-blue-600 text-white rounded"><%= i %></span>
+            <% } else { %>
+              <a
+                href="/blogs?page=<%= i %><%= search ? `&search=${encodeURIComponent(search)}` : '' %><%= category ? `&category=${category}` : '' %>"
+                class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400"
+              >
+                <%= i %>
+              </a>
+            <% } %>
+          <% } %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="bg-white rounded-lg shadow p-12 text-center">
+        <p class="text-gray-600 text-lg">No blogs found</p>
+      </div>
+    <% } %>
+  </div>
+</div>

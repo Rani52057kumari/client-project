@@ -22,6 +22,9 @@ const User = require("./models/user.js");
 const homeRouter = require("./routes/home.js");
 const userRouter = require("./routes/user.js");
 const resetRout = require("./routes/authRoutes.js");
+const medicineRouter = require("./routes/medicines.js");
+const adminRouter = require("./routes/admin.js");
+const blogRouter = require("./routes/blog.js");
 
 const dbUrl = process.env.ATLUSDB_URL;
 
@@ -147,6 +150,9 @@ app.get(
 app.use("/", userRouter);
 app.use("/", homeRouter);
 app.use("/", resetRout);
+app.use("/", medicineRouter);
+app.use("/", adminRouter);
+app.use("/", blogRouter);
 
 app.all(/.*/, (req, res, next) => {
   next(new ExpressError(404, "Page not found!"));

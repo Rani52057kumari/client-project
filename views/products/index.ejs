@@ -84,7 +84,8 @@
           price: '₹25',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-green-400 to-green-600'
+          imageColor: 'from-green-400 to-green-600',
+          imageUrl: 'https://loremflickr.com/1200/800/paracetamol,medicine,tablet?lock=401'
         },
         {
           id: 2,
@@ -98,7 +99,8 @@
           price: '₹120',
           availability: 'In Stock',
           requires_prescription: true,
-          imageColor: 'from-purple-400 to-purple-600'
+          imageColor: 'from-purple-400 to-purple-600',
+          imageUrl: 'https://loremflickr.com/1200/800/antibiotic,capsule,medicine?lock=402'
         },
         {
           id: 3,
@@ -112,7 +114,8 @@
           price: '₹35',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-green-400 to-green-600'
+          imageColor: 'from-green-400 to-green-600',
+          imageUrl: 'https://loremflickr.com/1200/800/allergy,tablet,medicine?lock=403'
         },
         {
           id: 4,
@@ -126,7 +129,8 @@
           price: '₹85',
           availability: 'Limited Stock',
           requires_prescription: false,
-          imageColor: 'from-orange-400 to-orange-600'
+          imageColor: 'from-orange-400 to-orange-600',
+          imageUrl: 'https://loremflickr.com/1200/800/stomach,tablet,medicine?lock=404'
         },
         
         // Surgical Items
@@ -142,7 +146,8 @@
           price: '₹450',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-teal-400 to-teal-600'
+          imageColor: 'from-teal-400 to-teal-600',
+          imageUrl: 'https://loremflickr.com/1200/800/surgical,gloves,hospital?lock=405'
         },
         {
           id: 6,
@@ -156,7 +161,8 @@
           price: '₹250',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-gray-400 to-gray-600'
+          imageColor: 'from-gray-400 to-gray-600',
+          imageUrl: 'https://loremflickr.com/1200/800/surgical,mask,medical?lock=406'
         },
         {
           id: 7,
@@ -170,7 +176,8 @@
           price: '₹180',
           availability: 'In Stock',
           requires_prescription: true,
-          imageColor: 'from-pink-400 to-pink-600'
+          imageColor: 'from-pink-400 to-pink-600',
+          imageUrl: 'https://loremflickr.com/1200/800/insulin,syringe,diabetes?lock=407'
         },
         {
           id: 8,
@@ -184,7 +191,8 @@
           price: '₹120',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-yellow-400 to-yellow-600'
+          imageColor: 'from-yellow-400 to-yellow-600',
+          imageUrl: 'https://loremflickr.com/1200/800/gauze,bandage,first-aid?lock=408'
         },
         
         // Medical Devices
@@ -200,7 +208,8 @@
           price: '₹299',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-red-400 to-red-600'
+          imageColor: 'from-red-400 to-red-600',
+          imageUrl: 'https://loremflickr.com/1200/800/digital,thermometer,medical-device?lock=409'
         },
         {
           id: 10,
@@ -214,7 +223,8 @@
           price: '₹1,299',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-indigo-400 to-indigo-600'
+          imageColor: 'from-indigo-400 to-indigo-600',
+          imageUrl: 'https://loremflickr.com/1200/800/blood-pressure-monitor,device?lock=410'
         },
         {
           id: 11,
@@ -228,7 +238,8 @@
           price: '₹2,499',
           availability: 'Available on Order',
           requires_prescription: true,
-          imageColor: 'from-cyan-400 to-cyan-600'
+          imageColor: 'from-cyan-400 to-cyan-600',
+          imageUrl: 'https://loremflickr.com/1200/800/nebulizer,respiratory,device?lock=411'
         },
         {
           id: 12,
@@ -242,25 +253,20 @@
           price: '₹899',
           availability: 'In Stock',
           requires_prescription: false,
-          imageColor: 'from-violet-400 to-violet-600'
+          imageColor: 'from-violet-400 to-violet-600',
+          imageUrl: 'https://loremflickr.com/1200/800/pulse-oximeter,medical-device?lock=412'
         }
       ] %>
       
       <% products.forEach(product => { %>
-        <div class="product-card bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700 group" data-type="<%= product.type %>">
+        <div class="product-card h-full bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700 group flex flex-col" data-type="<%= product.type %>">
           
           <!-- Product Header -->
           <div class="relative">
             <!-- Image/Icon -->
             <div class="h-48 bg-gradient-to-r <%= product.imageColor %> flex items-center justify-center relative overflow-hidden">
               <div class="absolute inset-0 bg-black/10"></div>
-              <% if(product.type === 'medicine') { %>
-                <i class="fa-solid fa-pills text-white text-6xl z-10"></i>
-              <% } else if(product.type === 'surgical') { %>
-                <i class="fa-solid fa-syringe text-white text-6xl z-10"></i>
-              <% } else { %>
-                <i class="fa-solid fa-stethoscope text-white text-6xl z-10"></i>
-              <% } %>
+              <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
               
               <!-- Prescription Badge -->
               <% if(product.requires_prescription) { %>
@@ -281,7 +287,7 @@
           </div>
 
           <!-- Product Details -->
-          <div class="p-5">
+          <div class="p-5 flex-1 flex flex-col">
             <!-- Category & Manufacturer -->
             <div class="flex justify-between items-start mb-2">
               <div>
@@ -329,13 +335,13 @@
             </p>
 
             <!-- Action Buttons -->
-            <div class="flex gap-2">
+            <div class="mt-auto pt-4 grid grid-cols-[1fr_44px] gap-2 items-stretch">
               <a href="/products/<%= product.id %>" 
-                 class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-all duration-300 font-medium text-center text-sm flex items-center justify-center group-hover:scale-105">
+                 class="h-11 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-all duration-300 font-medium text-center text-sm flex items-center justify-center group-hover:scale-105 leading-none">
                 <i class="fa-solid fa-eye mr-2"></i>
                 View Details
               </a>
-              <button class="inquiry-btn px-4 py-2 border border-green-500 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all duration-300" data-product="<%= product.name %>">
+              <button class="inquiry-btn h-11 w-11 shrink-0 border border-green-500 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all duration-300 inline-flex items-center justify-center self-stretch leading-none" data-product="<%= product.name %>">
                 <i class="fa-solid fa-question"></i>
               </button>
             </div>
@@ -382,6 +388,12 @@
 
 <!-- Products Page JavaScript -->
 <script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
   // Filter functionality
   const filterButtons = document.querySelectorAll('.filter-btn');
   const productCards = document.querySelectorAll('.product-card');

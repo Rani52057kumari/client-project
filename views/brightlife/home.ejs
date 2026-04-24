@@ -44,7 +44,7 @@
         <div class="grid grid-cols-2 gap-4 pt-4">
           <div class="flex items-center space-x-3">
             <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
-              <i class="fa-solid fa-shield-check text-green-600 dark:text-green-400"></i>
+              <i class="fa-solid fa-circle-check text-green-600 dark:text-green-400"></i>
             </div>
             <div>
               <p class="font-semibold text-gray-800 dark:text-white">100% Genuine</p>
@@ -80,22 +80,25 @@
       <!-- Right Image -->
       <div class="relative">
         <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
-          <div class="aspect-w-4 aspect-h-3 bg-gradient-to-br from-green-400 to-teal-300">
-            <!-- Pharmacy Image Placeholder -->
-            <div class="w-full h-full flex items-center justify-center p-8">
-              <div class="text-center">
-                <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <i class="fa-solid fa-heart-pulse text-white text-4xl"></i>
+          <div class="bg-gradient-to-br from-green-400 to-teal-300 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row items-center gap-5 md:gap-8 min-h-[260px]">
+              <div class="w-full md:w-44 flex-shrink-0 rounded-2xl bg-white/20 backdrop-blur-sm p-3 border border-white/25">
+                <img src="/images/brightlife.png" alt="BrightLife Pharmacy" class="w-full h-full object-contain drop-shadow-xl" />
+              </div>
+              <div class="flex-1 text-center md:text-left md:pl-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 text-white/95 text-sm font-semibold mb-4">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                  Trusted Pharmacy Partner
                 </div>
-                <h3 class="text-2xl font-bold text-white mb-2">BrightLife Pharmacy</h3>
-                <p class="text-white/90">Allopathic & Surgical Supplies</p>
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">BrightLife Pharmacy</h3>
+                <p class="text-white/90 text-base md:text-lg max-w-md mx-auto md:mx-0">Allopathic & Surgical Supplies</p>
               </div>
             </div>
           </div>
         </div>
         
         <!-- Floating Info Cards -->
-        <div class="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-xl z-20 max-w-xs border border-gray-100 dark:border-gray-700">
+        <div class="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-xl z-20 max-w-xs border border-gray-100 dark:border-gray-700 md:-left-6">
           <div class="flex items-center space-x-3">
             <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
               <i class="fa-solid fa-clock text-green-600 dark:text-green-400"></i>
@@ -131,7 +134,7 @@
     </div>
 
     <!-- Products Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
       <% const products = [
         {
           name: 'Paracetamol 500mg',
@@ -140,7 +143,8 @@
           description: 'Used for fever and mild to moderate pain relief',
           availability: 'In Stock',
           price: '₹25',
-          imageColor: 'from-green-400 to-green-600'
+          imageColor: 'from-green-400 to-green-600',
+          imageUrl: 'https://loremflickr.com/1200/800/paracetamol,tablet,medicine?lock=301'
         },
         {
           name: 'Surgical Gloves',
@@ -149,7 +153,8 @@
           description: 'Sterile latex gloves for medical procedures',
           availability: 'In Stock',
           price: '₹120',
-          imageColor: 'from-teal-400 to-teal-600'
+          imageColor: 'from-teal-400 to-teal-600',
+          imageUrl: 'https://loremflickr.com/1200/800/surgical,gloves,medical?lock=302'
         },
         {
           name: 'BP Monitor Digital',
@@ -158,7 +163,8 @@
           description: 'Automatic blood pressure monitor with memory',
           availability: 'Limited Stock',
           price: '₹1,299',
-          imageColor: 'from-purple-400 to-purple-600'
+          imageColor: 'from-purple-400 to-purple-600',
+          imageUrl: 'https://loremflickr.com/1200/800/blood-pressure-monitor,medical-device?lock=303'
         },
         {
           name: 'Antiseptic Solution',
@@ -167,7 +173,8 @@
           description: 'For wound cleaning and disinfection',
           availability: 'In Stock',
           price: '₹85',
-          imageColor: 'from-green-400 to-green-600'
+          imageColor: 'from-green-400 to-green-600',
+          imageUrl: 'https://loremflickr.com/1200/800/antiseptic,bottle,medical?lock=304'
         },
         {
           name: 'Insulin Syringes',
@@ -176,7 +183,8 @@
           description: 'Disposable insulin syringes 1ml',
           availability: 'In Stock',
           price: '₹45',
-          imageColor: 'from-orange-400 to-orange-600'
+          imageColor: 'from-orange-400 to-orange-600',
+          imageUrl: 'https://loremflickr.com/1200/800/insulin,syringe,medical?lock=305'
         },
         {
           name: 'Vitamin C Tablets',
@@ -185,7 +193,8 @@
           description: 'Immune booster with zinc',
           availability: 'In Stock',
           price: '₹199',
-          imageColor: 'from-pink-400 to-pink-600'
+          imageColor: 'from-pink-400 to-pink-600',
+          imageUrl: 'https://loremflickr.com/1200/800/vitamin,supplement,tablet?lock=306'
         },
         {
           name: 'Surgical Mask',
@@ -194,7 +203,8 @@
           description: '3-ply surgical mask box of 50',
           availability: 'In Stock',
           price: '₹250',
-          imageColor: 'from-gray-400 to-gray-600'
+          imageColor: 'from-gray-400 to-gray-600',
+          imageUrl: 'https://loremflickr.com/1200/800/surgical,mask,medical?lock=307'
         },
         {
           name: 'Digene Tablets',
@@ -203,16 +213,17 @@
           description: 'For acidity and gas relief',
           availability: 'In Stock',
           price: '₹30',
-          imageColor: 'from-yellow-400 to-yellow-600'
+          imageColor: 'from-yellow-400 to-yellow-600',
+          imageUrl: 'https://loremflickr.com/1200/800/digestive,tablets,medicine?lock=308'
         }
       ] %>
       
       <% products.forEach(product => { %>
-        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 group">
+        <div class="h-full bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 group flex flex-col">
           <!-- Product Image/Icon -->
           <div class="h-40 bg-gradient-to-r <%= product.imageColor %> flex items-center justify-center relative overflow-hidden">
             <div class="absolute inset-0 bg-black/10"></div>
-            <i class="fa-solid fa-pills text-white text-5xl z-10"></i>
+            <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
             
             <!-- Availability Badge -->
             <div class="absolute top-3 right-3 z-20">
@@ -223,7 +234,7 @@
           </div>
 
           <!-- Product Details -->
-          <div class="p-5">
+          <div class="p-5 flex-1 flex flex-col">
             <div class="flex justify-between items-start mb-2">
               <div>
                 <span class="text-xs font-medium text-green-600 dark:text-green-400 uppercase tracking-wider">
@@ -250,13 +261,13 @@
             </p>
 
             <!-- Action Buttons -->
-            <div class="flex gap-3">
+            <div class="mt-auto pt-2 grid grid-cols-[1fr_38px] gap-2 items-stretch">
               <a href="/products/<%= product.name.toLowerCase().replace(/ /g, '-') %>" 
-                 class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-all duration-300 font-medium text-center text-sm">
+                 class="h-9 px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-all duration-300 font-medium text-center text-sm flex items-center justify-center leading-none">
                 View Details
               </a>
-              <button class="px-4 py-2 border border-green-500 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all duration-300">
-                <i class="fa-solid fa-phone"></i>
+              <button class="h-9 w-[38px] shrink-0 border border-green-500 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all duration-300 inline-flex items-center justify-center leading-none">
+                <i class="fa-solid fa-phone text-xs"></i>
               </button>
             </div>
           </div>
@@ -285,38 +296,61 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      <% const buildCardArt = (title, accentA, accentB, icon, label) => {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="${title}">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${accentA}" />
+                <stop offset="100%" stop-color="${accentB}" />
+              </linearGradient>
+            </defs>
+            <rect width="900" height="600" fill="url(#g)" />
+            <circle cx="130" cy="120" r="86" fill="rgba(255,255,255,0.12)" />
+            <circle cx="760" cy="120" r="120" fill="rgba(255,255,255,0.10)" />
+            <circle cx="760" cy="500" r="150" fill="rgba(255,255,255,0.08)" />
+            <rect x="90" y="420" width="720" height="110" rx="26" fill="rgba(15,23,42,0.16)" />
+            <text x="450" y="255" text-anchor="middle" font-size="170" fill="rgba(255,255,255,0.92)">${icon}</text>
+            <text x="450" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="white">${label}</text>
+            <text x="450" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="rgba(255,255,255,0.85)">${title}</text>
+          </svg>`;
+
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      } %>
       <% const blogs = [
         {
           title: 'Understanding Allopathic Medicines',
           excerpt: 'Learn about prescription drugs, their proper usage, and safety guidelines.',
           category: 'Medication Guide',
           readTime: '4 min read',
-          date: 'Mar 15, 2024'
+          date: 'Mar 15, 2024',
+          imageUrl: buildCardArt('Understanding Allopathic Medicines', '#16a34a', '#0f766e', '💊', 'Medicine Guide')
         },
         {
           title: 'Surgical Item Sterilization',
           excerpt: 'Importance of proper sterilization techniques for surgical instruments.',
           category: 'Surgical Care',
           readTime: '6 min read',
-          date: 'Mar 10, 2024'
+          date: 'Mar 10, 2024',
+          imageUrl: buildCardArt('Surgical Item Sterilization', '#475569', '#0f172a', '🩺', 'Sterile Tools')
         },
         {
           title: 'First Aid Kit Essentials',
           excerpt: 'Must-have items for your home and car first aid kits.',
           category: 'First Aid',
           readTime: '5 min read',
-          date: 'Mar 5, 2024'
+          date: 'Mar 5, 2024',
+          imageUrl: buildCardArt('First Aid Kit Essentials', '#0ea5e9', '#2563eb', '🧰', 'First Aid Kit')
         }
       ] %>
       
       <% blogs.forEach(blog => { %>
-        <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
+        <div class="h-full bg-white dark:bg-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 flex flex-col">
           <!-- Blog Header -->
           <div class="h-48 bg-gradient-to-r from-green-500 to-teal-400 relative overflow-hidden">
-            <div class="absolute inset-0 flex items-center justify-center">
-              <i class="fa-solid fa-file-medical text-white/20 text-8xl"></i>
-            </div>
+            <img src="<%= blog.imageUrl %>" alt="<%= blog.title %>" class="absolute inset-0 w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-transparent"></div>
             <div class="absolute top-4 left-4">
               <span class="bg-white/90 text-green-600 px-3 py-1 rounded-full text-xs font-bold">
                 <%= blog.category %>
@@ -325,7 +359,7 @@
           </div>
 
           <!-- Blog Content -->
-          <div class="p-6">
+          <div class="p-6 flex-1 flex flex-col">
             <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
               <i class="fa-solid fa-clock mr-1"></i>
               <span><%= blog.readTime %></span>
@@ -341,7 +375,7 @@
             </p>
 
             <a href="/blogs/<%= blog.title.toLowerCase().replace(/ /g, '-') %>" 
-               class="text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-300 font-medium text-sm inline-flex items-center">
+              class="mt-auto pt-4 text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-300 font-medium text-sm inline-flex items-center">
               Read Full Article
               <i class="fa-solid fa-arrow-right ml-2"></i>
             </a>
@@ -377,21 +411,24 @@
           role: 'Regular Customer (3 years)',
           review: 'Genuine medicines and excellent service. The 24/7 availability helped during emergencies.',
           rating: 5,
-          date: '2 weeks ago'
+          date: '2 weeks ago',
+          avatar: 'https://loremflickr.com/400/400/indian,man,portrait?lock=309'
         },
         {
           name: 'Dr. Priya Sharma',
           role: 'General Physician',
           review: 'I recommend BrightLife to my patients. Their surgical supplies are always sterile and reliable.',
           rating: 5,
-          date: '1 month ago'
+          date: '1 month ago',
+          avatar: 'https://loremflickr.com/400/400/indian,woman,doctor,portrait?lock=310'
         },
         {
           name: 'Amit Patel',
           role: 'Hospital Administrator',
           review: 'Bulk orders for surgical items are always delivered on time with proper documentation.',
           rating: 4,
-          date: '3 weeks ago'
+          date: '3 weeks ago',
+          avatar: 'https://loremflickr.com/400/400/indian,professional,portrait?lock=311'
         }
       ] %>
       
@@ -411,9 +448,12 @@
 
           <!-- Reviewer Info -->
           <div class="flex items-center justify-between">
-            <div>
-              <h4 class="font-bold text-gray-900 dark:text-white"><%= review.name %></h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400"><%= review.role %></p>
+            <div class="flex items-center gap-3">
+              <img src="<%= review.avatar %>" alt="<%= review.name %>" class="w-11 h-11 rounded-full object-cover border border-gray-200 dark:border-gray-700" loading="lazy" referrerpolicy="no-referrer" />
+              <div>
+                <h4 class="font-bold text-gray-900 dark:text-white"><%= review.name %></h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400"><%= review.role %></p>
+              </div>
             </div>
             <span class="text-sm text-gray-500 dark:text-gray-500"><%= review.date %></span>
           </div>

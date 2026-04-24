@@ -1,198 +1,113 @@
 <%- layout('layouts/boilerplate') %>
 
-<div class="min-h-screen bg-gray-50 py-8">
-  <div class="container mx-auto px-4">
-    <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-800 mb-2">Medicines & Supplements</h1>
-      <p class="text-gray-600">Search and discover medicines for your health needs</p>
+<section class="py-10 md:py-14">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-8">
+      <h1 class="brand-heading text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">Medicines and Daily Health Essentials</h1>
+      <p class="mt-3 text-slate-600 dark:text-slate-300">Find trusted medicines quickly by name, category, or manufacturer.</p>
     </div>
 
-    <!-- Search and Filter Section -->
-    <div class="bg-white rounded-lg shadow p-6 mb-8">
-      <form method="GET" action="/medicines" class="space-y-4">
-        <!-- Search Bar -->
-        <div class="mb-4">
-          <input
-            type="text"
-            name="search"
-            placeholder="Search medicines by name, manufacturer, or description..."
-            value="<%= search %>"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/70 p-5 mb-7 shadow-sm">
+      <form method="GET" action="/medicines" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Search</label>
+          <input type="text" name="search" placeholder="e.g. paracetamol, cipla" value="<%= search %>" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
-
-        <!-- Category Filter -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Filter by Category
-            </label>
-            <select
-              name="category"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="">All Categories</option>
-              <% categories.forEach(cat => { %>
-                <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>>
-                  <%= cat %>
-                </option>
-              <% }) %>
-            </select>
-          </div>
-
-          <div class="flex items-end gap-2">
-            <button
-              type="submit"
-              class="w-full md:w-auto px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-            >
-              Search
-            </button>
-            <a
-              href="/medicines"
-              class="w-full md:w-auto px-6 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 transition text-center"
-            >
-              Clear
-            </a>
-          </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Category</label>
+          <select name="category" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="">All Categories</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white font-semibold hover:shadow-lg transition">Search</button>
+          <a href="/medicines" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">Clear</a>
         </div>
       </form>
     </div>
 
-    <!-- Results Info -->
-    <div class="mb-6">
-      <p class="text-gray-600">
-        <% if (search || category) { %>
-          Showing <strong><%= medicines.length %></strong> of
-          <strong><%= totalMedicines %></strong> medicines
-          <% if (search) { %> matching "<%= search %>" <% } %>
-          <% if (category) { %> in <%= category %> <% } %>
-        <% } else { %>
-          Total medicines: <strong><%= totalMedicines %></strong>
-        <% } %>
-      </p>
+    <div class="mb-5 text-sm text-slate-600 dark:text-slate-300">
+      <% if (search || category) { %>
+        Showing <span class="font-semibold"><%= medicines.length %></span> of <span class="font-semibold"><%= totalMedicines %></span>
+      <% } else { %>
+        Total listed medicines: <span class="font-semibold"><%= totalMedicines %></span>
+      <% } %>
     </div>
 
-    <!-- Medicines Grid -->
+    <% 
+      const medicineImageMap = {
+        'paracetamol': 'https://loremflickr.com/1200/800/paracetamol,tablet,medicine?lock=201',
+        'aspirin': 'https://loremflickr.com/1200/800/aspirin,pills,medicine?lock=202',
+        'amoxicillin': 'https://loremflickr.com/1200/800/antibiotic,capsule,medicine?lock=203',
+        'metformin': 'https://loremflickr.com/1200/800/diabetes,tablet,medicine?lock=204',
+        'vitamin c': 'https://loremflickr.com/1200/800/vitamin,supplement,tablet?lock=205'
+      };
+      const defaultMedicineImage = 'https://loremflickr.com/1200/800/medicine,pills,pharmacy?lock=206';
+    %>
+
     <% if (medicines.length > 0) { %>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-10">
         <% medicines.forEach(medicine => { %>
-          <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden">
-            <!-- Image -->
-            <div class="bg-gray-200 h-40 flex items-center justify-center">
-              <% if (medicine.image) { %>
-                <img src="<%= medicine.image %>" alt="<%= medicine.name %>" class="h-full w-full object-cover" />
-              <% } else { %>
-                <span class="text-gray-400 text-sm">No image available</span>
-              <% } %>
+          <% 
+            const key = (medicine.name || '').toLowerCase();
+            const matchedKey = Object.keys(medicineImageMap).find(k => key.includes(k));
+            const cardImage = medicine.image || (matchedKey ? medicineImageMap[matchedKey] : defaultMedicineImage);
+          %>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex h-full flex-col">
+            <div class="h-48 bg-gradient-to-br from-emerald-500 to-cyan-600 relative overflow-hidden">
+              <img src="<%= cardImage %>" alt="<%= medicine.name %>" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-emerald-700 text-xs font-semibold"><%= medicine.category %></span>
             </div>
 
-            <!-- Content -->
-            <div class="p-4">
-              <!-- Name -->
-              <h3 class="text-lg font-bold text-gray-800 mb-1">
-                <%= medicine.name %>
-              </h3>
-
-              <!-- Generic Name -->
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white"><%= medicine.name %></h3>
               <% if (medicine.genericName) { %>
-                <p class="text-sm text-gray-500 mb-2">
-                  <%= medicine.genericName %>
-                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1"><%= medicine.genericName %></p>
               <% } %>
 
-              <!-- Category -->
-              <div class="mb-3">
-                <span class="inline-block px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
-                  <%= medicine.category %>
-                </span>
+              <div class="mt-4 flex items-center justify-between">
+                <p class="text-2xl font-bold text-emerald-600">₹<%= medicine.price %></p>
+                <p class="text-sm font-semibold <%= medicine.stock > 0 ? 'text-emerald-600' : 'text-red-600' %>"><%= medicine.stock > 0 ? `${medicine.stock} in stock` : 'Out of stock' %></p>
               </div>
 
-              <!-- Price and Stock -->
-              <div class="grid grid-cols-2 gap-2 mb-3">
-                <div>
-                  <p class="text-gray-600 text-sm">Price</p>
-                  <p class="text-2xl font-bold text-green-600">
-                    ₹<%= medicine.price %>
-                  </p>
-                </div>
-                <div>
-                  <p class="text-gray-600 text-sm">Stock</p>
-                  <p class="<%= medicine.stock > 0 ? 'text-green-600' : 'text-red-600' %> font-semibold">
-                    <%= medicine.stock > 0 ? `${medicine.stock} in stock` : 'Out of stock' %>
-                  </p>
-                </div>
-              </div>
-
-              <!-- Rating -->
-              <div class="flex items-center mb-3">
+              <div class="mt-3 flex items-center gap-0.5">
                 <% for (let i = 0; i < 5; i++) { %>
-                  <% if (i < Math.round(medicine.avgRating)) { %>
-                    <span class="text-yellow-400">★</span>
-                  <% } else { %>
-                    <span class="text-gray-300">★</span>
-                  <% } %>
+                  <span class="<%= i < Math.round(medicine.avgRating || 0) ? 'text-yellow-400' : 'text-slate-300 dark:text-slate-600' %>">★</span>
                 <% } %>
-                <span class="text-gray-600 text-sm ml-2">
-                  (<%= medicine.totalComments %> reviews)
-                </span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 ml-2"><%= medicine.totalComments || 0 %> reviews</span>
               </div>
 
-              <!-- View Details Button -->
-              <a
-                href="/medicines/<%= medicine._id %>"
-                class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-center block"
-              >
-                View Details
-              </a>
+              <a href="/medicines/<%= medicine._id %>" class="mt-auto inline-flex w-full justify-center px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold hover:opacity-90 transition">View Details</a>
             </div>
           </div>
         <% }) %>
       </div>
 
-      <!-- Pagination -->
       <% if (totalPages > 1) { %>
-        <div class="flex justify-center items-center gap-2 mb-8">
+        <div class="flex flex-wrap gap-2 justify-center mb-8">
           <% if (currentPage > 1) { %>
-            <a
-              href="/medicines?page=<%= currentPage - 1 %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>"
-              class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-            >
-              Previous
-            </a>
+            <a href="/medicines?page=<%= currentPage - 1 %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Prev</a>
           <% } %>
-
           <% for (let i = 1; i <= totalPages; i++) { %>
             <% if (i === currentPage) { %>
-              <span class="px-4 py-2 bg-blue-600 text-white rounded-lg"><%= i %></span>
+              <span class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold"><%= i %></span>
             <% } else { %>
-              <a
-                href="/medicines?page=<%= i %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>"
-                class="px-4 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400"
-              >
-                <%= i %>
-              </a>
+              <a href="/medicines?page=<%= i %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><%= i %></a>
             <% } %>
           <% } %>
-
           <% if (currentPage < totalPages) { %>
-            <a
-              href="/medicines?page=<%= currentPage + 1 %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>"
-              class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-            >
-              Next
-            </a>
+            <a href="/medicines?page=<%= currentPage + 1 %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Next</a>
           <% } %>
         </div>
       <% } %>
     <% } else { %>
-      <!-- No Results -->
-      <div class="text-center py-12">
-        <p class="text-xl text-gray-600 mb-4">No medicines found</p>
-        <a href="/medicines" class="text-blue-600 hover:text-blue-800">
-          View all medicines
-        </a>
+      <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center bg-white/70 dark:bg-slate-900/50">
+        <p class="text-lg font-semibold text-slate-700 dark:text-slate-200">No medicines found.</p>
+        <a href="/medicines" class="inline-block mt-3 text-emerald-700 dark:text-emerald-300 font-semibold hover:underline">Reset filters</a>
       </div>
     <% } %>
   </div>
-</div>
+</section>

@@ -24,5 +24,5 @@ module.exports.products = (req, res) => {
   res.render("products/index.ejs");
 };
 module.exports.contact = (req, res) => {
-  res.render("others/contact.ejs");
+  res.render("contact/contactForm.ejs");
 };

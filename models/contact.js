@@ -1,66 +1,20 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
+
 const Schema = mongoose.Schema;
 
 const contactSchema = new Schema(
   {
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    email: {
-      type: String,
-      required: true,
-      lowercase: true,
-      trim: true,
-    },
-    phone: {
-      type: String,
-      trim: true,
-    },
-    subject: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    message: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    category: {
-      type: String,
-      enum: ["General", "Support", "Complaint", "Suggestion", "Other"],
-      default: "General",
-    },
-    isRead: {
-      type: Boolean,
-      default: false,
-    },
-    status: {
-      type: String,
-      enum: ["New", "In Progress", "Resolved", "Closed"],
-      default: "New",
-    },
-    response: {
-      type: String,
-      trim: true,
-    },
-    respondedBy: {
-      type: Schema.Types.ObjectId,
-      ref: "User",
-    },
-    respondedAt: {
-      type: Date,
-    },
-    createdAt: {
-      type: Date,
-      default: Date.now,
-    },
+    phone: { type: String, required: true },
+    emergencyPhone: { type: String, required: true },
+    email: { type: String, required: true },
+    address: { type: String, required: true },
+    whatsappPhone: { type: String },
+    openingHoursWeekdays: { type: String, default: 'Monday - Saturday: 8:00 AM - 10:00 PM' },
+    openingHoursSunday: { type: String, default: 'Sunday: 9:00 AM - 9:00 PM' },
+    emergencyNote: { type: String, default: '24/7 Emergency Services Available' },
+    mapQuery: { type: String },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
-module.exports = mongoose.model("Contact", contactSchema);
+module.exports = mongoose.model('Contact', contactSchema);

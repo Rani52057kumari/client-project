@@ -189,5 +189,17 @@
 
     <!-- App Script -->
     <script src="/js/script.js"></script>
+
+    <!-- Global image error handling -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('img').forEach(img => {
+          img.onerror = function() {
+            this.onerror = null;
+            this.src = '/images/logo.png';
+          };
+        });
+      });
+    </script>
   </body>
 </html>

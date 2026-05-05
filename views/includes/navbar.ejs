@@ -6,7 +6,7 @@
       <!-- Logo Section -->
       <div class="w-16 h-16 rounded-md 
                 flex items-center justify-center flex-shrink-0 logo-outline">
-      <img src="images/logo2.png"
+      <img src="/images/logo2.png"
            alt="BrightLife Pharmacy Logo"
            class="w-16 h-16 object-contain" />
     </div>
@@ -109,8 +109,14 @@
 
           <!-- Dark Mode Toggle -->
           <button type="button" id="theme-toggle" 
-            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-yellow-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200">
-            <i id="theme-icon" class="fa-solid fa-moon"></i>
+            aria-label="Toggle theme"
+            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-yellow-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 shrink-0">
+            <svg id="theme-moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+              <path d="M21.64 13a1 1 0 0 0-1.05-.15 8 8 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.45a8.59 8.59 0 0 1 .09-1.25 1 1 0 0 0-1.16-1.14A10.24 10.24 0 1 0 22 13.05a1 1 0 0 0-.36-.05ZM12 20.2A8.2 8.2 0 0 1 9 4.4a10.14 10.14 0 0 0 10.6 10.6A8.2 8.2 0 0 1 12 20.2Z" />
+            </svg>
+            <svg id="theme-sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 hidden text-yellow-400">
+              <path d="M12 18a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1Zm0-14a1 1 0 0 1-1-1V2a1 1 0 0 1 2 0v1a1 1 0 0 1-1 1Zm8 5a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1ZM5 11a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2h1Zm12.95 6.95a1 1 0 0 1 1.41 0l.7.7a1 1 0 1 1-1.41 1.41l-.7-.7a1 1 0 0 1 0-1.41ZM4.64 5.05a1 1 0 0 1 1.41 0l.7.7A1 1 0 0 1 5.34 7.16l-.7-.7a1 1 0 0 1 0-1.41Zm13.66 1.41.7-.7a1 1 0 0 1 1.41 1.41l-.7.7a1 1 0 0 1-1.41-1.41ZM5.34 16.84l-.7.7a1 1 0 1 1-1.41-1.41l.7-.7a1 1 0 0 1 1.41 1.41ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" />
+            </svg>
           </button>
         </div>
       </div>
@@ -123,8 +129,13 @@
         </button>
         
         <!-- Mobile Theme Toggle -->
-        <button type="button" id="mobile-theme-toggle" class="p-2 text-gray-700 dark:text-yellow-400">
-          <i id="mobile-theme-icon" class="fa-solid fa-moon"></i>
+        <button type="button" id="mobile-theme-toggle" aria-label="Toggle theme" class="p-2 text-gray-700 dark:text-yellow-400 shrink-0">
+          <svg id="mobile-theme-moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+            <path d="M21.64 13a1 1 0 0 0-1.05-.15 8 8 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.45a8.59 8.59 0 0 1 .09-1.25 1 1 0 0 0-1.16-1.14A10.24 10.24 0 1 0 22 13.05a1 1 0 0 0-.36-.05ZM12 20.2A8.2 8.2 0 0 1 9 4.4a10.14 10.14 0 0 0 10.6 10.6A8.2 8.2 0 0 1 12 20.2Z" />
+          </svg>
+          <svg id="mobile-theme-sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 hidden text-yellow-400">
+            <path d="M12 18a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1Zm0-14a1 1 0 0 1-1-1V2a1 1 0 0 1 2 0v1a1 1 0 0 1-1 1Zm8 5a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1ZM5 11a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2h1Zm12.95 6.95a1 1 0 0 1 1.41 0l.7.7a1 1 0 1 1-1.41 1.41l-.7-.7a1 1 0 0 1 0-1.41ZM4.64 5.05a1 1 0 0 1 1.41 0l.7.7A1 1 0 0 1 5.34 7.16l-.7-.7a1 1 0 0 1 0-1.41Zm13.66 1.41.7-.7a1 1 0 0 1 1.41 1.41l-.7.7a1 1 0 0 1-1.41-1.41ZM5.34 16.84l-.7.7a1 1 0 1 1-1.41-1.41l.7-.7a1 1 0 0 1 1.41 1.41ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" />
+          </svg>
         </button>
         
         <!-- Mobile Menu Toggle -->
@@ -161,7 +172,7 @@
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-md 
                 flex items-center justify-center flex-shrink-0 logo-outline">
-      <img src="images/logo2.png"
+      <img src="/images/logo2.png"
            alt="BrightLife Pharmacy Logo"
            class="w-10 h-10 object-contain" />
     </div>
@@ -262,94 +273,6 @@
     </div>
   </div>
 </nav>
-
-<!-- JavaScript for Navbar Functionality -->
-<script>
-  // Theme Toggle
-  const themeToggle = document.getElementById('theme-toggle');
-  const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
-  const mobileThemeIcon = document.getElementById('mobile-theme-icon');
-  
-  function toggleTheme() {
-    if (document.documentElement.classList.contains('dark')) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-      themeIcon.className = 'fa-solid fa-moon';
-      mobileThemeIcon.className = 'fa-solid fa-moon';
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-      themeIcon.className = 'fa-solid fa-sun text-yellow-400';
-      mobileThemeIcon.className = 'fa-solid fa-sun text-yellow-400';
-    }
-  }
-  
-  themeToggle?.addEventListener('click', toggleTheme);
-  mobileThemeToggle?.addEventListener('click', toggleTheme);
-  
-  // Check for saved theme preference
-  if (localStorage.getItem('theme') === 'dark' || 
-      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-    themeIcon.className = 'fa-solid fa-sun text-yellow-400';
-    mobileThemeIcon.className = 'fa-solid fa-sun text-yellow-400';
-  }
-  
-  // Mobile Menu Toggle
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenuClose = document.getElementById('mobile-menu-close');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-  
-  mobileMenuButton?.addEventListener('click', () => {
-    mobileMenu.classList.remove('translate-x-full');
-  });
-  
-  mobileMenuClose?.addEventListener('click', () => {
-    mobileMenu.classList.add('translate-x-full');
-  });
-  
-  mobileMenuOverlay?.addEventListener('click', () => {
-    mobileMenu.classList.add('translate-x-full');
-  });
-  
-  // Mobile Search Toggle
-  const mobileSearchBtn = document.getElementById('mobile-search-btn');
-  const mobileSearch = document.getElementById('mobile-search');
-  
-  mobileSearchBtn?.addEventListener('click', () => {
-    mobileSearch.classList.toggle('hidden');
-  });
-  
-  // Search Functionality
-  const searchInput = document.getElementById('search-input');
-  const mobileSearchInput = document.getElementById('mobile-search-input');
-  const searchBtn = document.getElementById('search-btn');
-  
-  function performSearch(query) {
-    if (query.trim()) {
-      window.location.href = `/products?search=${encodeURIComponent(query)}`;
-    }
-  }
-  
-  searchBtn?.addEventListener('click', () => {
-    performSearch(searchInput.value);
-  });
-  
-  searchInput?.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-      performSearch(searchInput.value);
-    }
-  });
-  
-  mobileSearchInput?.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-      performSearch(mobileSearchInput.value);
-      mobileSearch.classList.add('hidden');
-    }
-  });
-</script>
 
 <style>
   .logo-outline {

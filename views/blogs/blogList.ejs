@@ -1,0 +1,149 @@
+<%- layout('layouts/boilerplate') %>
+
+<section class="relative py-10 md:py-14 overflow-hidden">
+  <div class="absolute -top-20 -left-16 w-64 h-64 rounded-full bg-emerald-200/30 blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-cyan-200/30 blur-3xl pointer-events-none"></div>
+
+  <% const buildCardArt = (title, accentA, accentB, icon, label) => {
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="${title}">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${accentA}" />
+            <stop offset="100%" stop-color="${accentB}" />
+          </linearGradient>
+        </defs>
+        <rect width="900" height="600" fill="url(#g)" />
+        <circle cx="120" cy="110" r="90" fill="rgba(255,255,255,0.12)" />
+        <circle cx="780" cy="120" r="110" fill="rgba(255,255,255,0.10)" />
+        <circle cx="740" cy="500" r="150" fill="rgba(255,255,255,0.08)" />
+        <rect x="92" y="410" width="716" height="112" rx="26" fill="rgba(15,23,42,0.16)" />
+        <text x="450" y="260" text-anchor="middle" font-size="170" fill="rgba(255,255,255,0.92)">${icon}</text>
+        <text x="450" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="white">${label}</text>
+        <text x="450" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="rgba(255,255,255,0.85)">${title}</text>
+      </svg>`;
+
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  };
+
+  const blogFallbackImages = {
+    allopathic: buildCardArt('Understanding Allopathic Medicines', '#16a34a', '#0f766e', '💊', 'Medicine Guide'),
+    surgical: buildCardArt('Surgical Item Sterilization', '#475569', '#0f172a', '🩺', 'Sterile Tools'),
+    firstAid: buildCardArt('First Aid Kit Essentials', '#0ea5e9', '#2563eb', '🧰', 'First Aid Kit'),
+    doctor: buildCardArt('Doctor Consultation', '#9333ea', '#0f766e', '👨‍⚕️', 'Doctor Profile'),
+    default: buildCardArt('Health & Wellness', '#14b8a6', '#2563eb', '🏥', 'Health Care')
+  };
+
+  const articleImage = article => {
+    if (article.image) return article.image;
+
+    const title = (article.title || '').toLowerCase();
+    const category = (article.category || '').toLowerCase();
+
+    if (title.includes('allopathic') || title.includes('medicine') || category.includes('medication')) return blogFallbackImages.allopathic;
+    if (title.includes('surgical') || title.includes('steriliz') || category.includes('surgical')) return blogFallbackImages.surgical;
+    if (title.includes('first aid') || title.includes('kit') || category.includes('first aid')) return blogFallbackImages.firstAid;
+    if (title.includes('doctor') || title.includes('physician') || title.includes('consult')) return blogFallbackImages.doctor;
+
+    return blogFallbackImages.default;
+  };
+  %>
+
+  <div class="relative container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-10">
+      <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 border border-emerald-100 dark:border-slate-700 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+        <i class="fa-solid fa-notes-medical"></i>
+        BrightLife Health Journal
+      </p>
+      <h1 class="brand-heading mt-4 text-4xl md:text-5xl font-bold text-slate-900 dark:text-white leading-tight">Insights That Help You Make Better Health Decisions</h1>
+      <p class="mt-4 text-slate-600 dark:text-slate-300 text-base md:text-lg">Read practical medicine guides, wellness tips, and evidence-based health explainers from our team.</p>
+    </div>
+
+    <% if (featuredBlogs && featuredBlogs.length > 0) { %>
+      <div class="mb-10">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="brand-heading text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">Featured Reads</h2>
+          <span class="text-sm text-slate-500 dark:text-slate-400"><%= featuredBlogs.length %> highlighted</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <% featuredBlogs.forEach(featured => { %>
+            <a href="/blogs/<%= featured.slug %>" class="group block rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/70 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="h-44 bg-gradient-to-br from-emerald-500 to-cyan-500 relative overflow-hidden">
+                <img src="<%= articleImage(featured) %>" alt="<%= featured.title %>" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" referrerpolicy="no-referrer" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-emerald-700 text-xs font-bold">Featured</span>
+              </div>
+              <div class="p-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-2"><%= new Date(featured.createdAt).toLocaleDateString() %></p>
+                <h3 class="font-semibold text-slate-900 dark:text-white line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-300"><%= featured.title %></h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 line-clamp-2"><%= featured.excerpt %></p>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/75 backdrop-blur-sm p-5 mb-8 shadow-sm">
+      <form method="GET" action="/blogs" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="md:col-span-2">
+          <input type="text" name="search" placeholder="Search articles, topics, symptoms..." value="<%= search %>" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <select name="category" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="">All Categories</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button type="submit" class="md:col-span-3 w-full md:w-auto justify-self-start px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white font-semibold hover:shadow-lg transition">Apply Filters</button>
+      </form>
+    </div>
+
+    <% if (blogs && blogs.length > 0) { %>
+      <div class="mb-4 text-sm text-slate-600 dark:text-slate-300">Showing <span class="font-semibold"><%= blogs.length %></span> of <span class="font-semibold"><%= totalBlogs %></span> articles</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-10">
+        <% blogs.forEach(blog => { %>
+          <a href="/blogs/<%= blog.slug %>" class="group block rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="h-48 bg-gradient-to-br from-emerald-600/80 to-cyan-600/80 relative overflow-hidden">
+              <img src="<%= articleImage(blog) %>" alt="<%= blog.title %>" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" referrerpolicy="no-referrer" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-emerald-700 text-xs font-semibold"><%= blog.category %></span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-2">
+                <span><%= new Date(blog.createdAt).toLocaleDateString() %></span>
+                <span>•</span>
+                <span><%= blog.views || 0 %> views</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-300"><%= blog.title %></h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 line-clamp-2"><%= blog.excerpt %></p>
+              <div class="pt-3 mt-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>By <%= blog.author ? blog.author.name : blog.authorName %></span>
+                <span><%= blog.comments ? blog.comments.length : 0 %> comments</span>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+
+      <% if (totalPages > 1) { %>
+        <div class="flex flex-wrap gap-2 justify-center">
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <% if (i === currentPage) { %>
+              <span class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold"><%= i %></span>
+            <% } else { %>
+              <a href="/blogs?page=<%= i %><%= search ? `&search=${encodeURIComponent(search)}` : '' %><%= category ? `&category=${category}` : '' %>" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"><%= i %></a>
+            <% } %>
+          <% } %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center bg-white/70 dark:bg-slate-900/50">
+        <p class="text-lg font-semibold text-slate-700 dark:text-slate-200">No blogs found for this filter.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Try changing search text or selecting another category.</p>
+      </div>
+    <% } %>
+  </div>
+</section>

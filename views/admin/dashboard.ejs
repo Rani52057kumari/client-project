@@ -1,0 +1,174 @@
+<%- layout('layouts/boilerplate') %>
+
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-4xl font-bold text-gray-800">Admin Dashboard</h1>
+      <div class="text-sm text-gray-600">Welcome, <%= currUser.name %></div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <!-- Total Users -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm">Total Users</p>
+            <p class="text-3xl font-bold text-blue-600"><%= totalUsers %></p>
+          </div>
+          <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-users text-blue-600 text-xl"></i>
+          </div>
+        </div>
+        <a href="/admin/users" class="text-blue-600 text-sm mt-2 hover:underline">View all →</a>
+      </div>
+
+      <!-- Medicines -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm">Total Medicines</p>
+            <p class="text-3xl font-bold text-green-600"><%= totalMedicines %></p>
+          </div>
+          <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-pills text-green-600 text-xl"></i>
+          </div>
+        </div>
+        <a href="/admin/medicines" class="text-green-600 text-sm mt-2 hover:underline">Manage →</a>
+      </div>
+
+      <!-- Blogs -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm">Total Blogs</p>
+            <p class="text-3xl font-bold text-purple-600"><%= totalBlogs %></p>
+          </div>
+          <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-book text-purple-600 text-xl"></i>
+          </div>
+        </div>
+        <a href="/admin/blogs" class="text-purple-600 text-sm mt-2 hover:underline">Manage →</a>
+      </div>
+
+      <!-- Contacts -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm">Contacts</p>
+            <p class="text-3xl font-bold text-orange-600"><%= totalContacts %></p>
+            <% if (unreadContacts > 0) { %>
+              <p class="text-sm text-red-600 mt-1"><%= unreadContacts %> unread</p>
+            <% } %>
+          </div>
+          <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-envelope text-orange-600 text-xl"></i>
+          </div>
+        </div>
+        <a href="/admin/contacts" class="text-orange-600 text-sm mt-2 hover:underline">View all →</a>
+      </div>
+    </div>
+
+    <!-- Alert Stats -->
+    <% if (blockedUsers > 0) { %>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-8">
+        <p class="text-red-800">
+          <strong><%= blockedUsers %> users</strong> are currently blocked
+        </p>
+        <a href="/admin/users?status=blocked" class="text-red-600 text-sm hover:underline">View blocked users →</a>
+      </div>
+    <% } %>
+
+    <!-- Recent Activities Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Recent Users -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Recent Users</h2>
+        <% if (recentUsers.length > 0) { %>
+          <div class="space-y-3">
+            <% recentUsers.forEach(user => { %>
+              <div class="flex items-center justify-between py-2 border-b">
+                <div>
+                  <p class="font-semibold text-gray-800"><%= user.name %></p>
+                  <p class="text-sm text-gray-600"><%= user.email %></p>
+                </div>
+                <a href="/admin/users/<%= user._id %>" class="text-blue-600 hover:underline text-sm">
+                  View
+                </a>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="text-gray-600">No users yet</p>
+        <% } %>
+      </div>
+
+      <!-- Recent Contacts -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Recent Contacts</h2>
+        <% if (recentContacts.length > 0) { %>
+          <div class="space-y-3">
+            <% recentContacts.forEach(contact => { %>
+              <div class="flex items-center justify-between py-2 border-b">
+                <div>
+                  <p class="font-semibold text-gray-800"><%= contact.name %></p>
+                  <p class="text-sm text-gray-600"><%= contact.subject.substring(0, 30) %>...</p>
+                  <% if (!contact.isRead) { %>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded mt-1">Unread</span>
+                  <% } %>
+                </div>
+                <a href="/admin/contacts/<%= contact._id %>" class="text-blue-600 hover:underline text-sm">
+                  View
+                </a>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="text-gray-600">No contacts yet</p>
+        <% } %>
+      </div>
+
+      <!-- Recent Medicines -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Recent Medicines</h2>
+        <% if (recentMedicines.length > 0) { %>
+          <div class="space-y-3">
+            <% recentMedicines.forEach(med => { %>
+              <div class="flex items-center justify-between py-2 border-b">
+                <div>
+                  <p class="font-semibold text-gray-800"><%= med.name %></p>
+                  <p class="text-sm text-gray-600">₹<%= med.price %> | Stock: <%= med.stock %></p>
+                </div>
+                <a href="/admin/medicines/<%= med._id %>/view" class="text-blue-600 hover:underline text-sm">
+                  View
+                </a>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="text-gray-600">No medicines yet</p>
+        <% } %>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
+        <div class="space-y-2">
+          <a href="/admin/medicines/new" class="block w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 text-center">
+            + Add Medicine
+          </a>
+          <a href="/admin/blogs/new" class="block w-full px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 text-center">
+            + Write Blog
+          </a>
+          <a href="/admin/contacts" class="block w-full px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 text-center">
+            View Contacts
+          </a>
+          <a href="/admin/users" class="block w-full px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-center">
+            Manage Users
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

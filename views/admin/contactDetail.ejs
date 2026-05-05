@@ -1,0 +1,154 @@
+<%- layout('layouts/boilerplate') %>
+
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="container mx-auto px-4 max-w-3xl">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Contact Details</h1>
+      <a href="/admin/contacts" class="text-blue-600 hover:underline">← Back to Contacts</a>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="bg-white rounded-lg shadow p-8 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Sender Info -->
+        <div>
+          <h2 class="text-lg font-bold text-gray-800 mb-4">From</h2>
+          <div class="space-y-3">
+            <div>
+              <label class="text-gray-600 text-sm">Name</label>
+              <p class="text-lg font-semibold text-gray-800"><%= contact.name %></p>
+            </div>
+            <div>
+              <label class="text-gray-600 text-sm">Email</label>
+              <p class="text-lg font-semibold text-gray-800"><%= contact.email %></p>
+            </div>
+            <div>
+              <label class="text-gray-600 text-sm">Phone</label>
+              <p class="text-lg font-semibold text-gray-800"><%= contact.phone || 'Not provided' %></p>
+            </div>
+            <div>
+              <label class="text-gray-600 text-sm">Date</label>
+              <p class="text-lg font-semibold text-gray-800">
+                <%= new Date(contact.createdAt).toLocaleDateString() %>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Info -->
+        <div>
+          <h2 class="text-lg font-bold text-gray-800 mb-4">Details</h2>
+          <div class="space-y-3">
+            <div>
+              <label class="text-gray-600 text-sm">Category</label>
+              <p class="text-lg font-semibold"><%= contact.category %></p>
+            </div>
+            <div>
+              <label class="text-gray-600 text-sm">Status</label>
+              <p class="text-lg font-semibold">
+                <% const statusColors = { 'New': 'text-blue-600', 'In Progress': 'text-yellow-600', 'Resolved': 'text-green-600', 'Closed': 'text-gray-600' } %>
+                <span class="<%= statusColors[contact.status] %>"><%= contact.status %></span>
+              </p>
+            </div>
+            <div>
+              <label class="text-gray-600 text-sm">Read Status</label>
+              <p class="text-lg font-semibold">
+                <% if (contact.isRead) { %>
+                  <span class="text-green-600">✓ Read</span>
+                <% } else { %>
+                  <span class="text-red-600">✗ Unread</span>
+                <% } %>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Content -->
+    <div class="bg-white rounded-lg shadow p-8 mb-8">
+      <h2 class="text-lg font-bold text-gray-800 mb-4">Subject: <%= contact.subject %></h2>
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <p class="text-gray-700 whitespace-pre-wrap"><%= contact.message %></p>
+      </div>
+    </div>
+
+    <!-- Response Section -->
+    <div class="bg-white rounded-lg shadow p-8 mb-8">
+      <h2 class="text-lg font-bold text-gray-800 mb-4">
+        <%= contact.response ? 'Edit Response' : 'Send Response' %>
+      </h2>
+
+      <form action="/admin/contacts/<%= contact._id %>/respond?_method=PUT" method="POST" class="space-y-4">
+        <!-- Status -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Update Status</label>
+          <select
+            name="status"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="New" <%= contact.status === 'New' ? 'selected' : '' %>>New</option>
+            <option value="In Progress" <%= contact.status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+            <option value="Resolved" <%= contact.status === 'Resolved' ? 'selected' : '' %>>Resolved</option>
+            <option value="Closed" <%= contact.status === 'Closed' ? 'selected' : '' %>>Closed</option>
+          </select>
+        </div>
+
+        <!-- Response -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Your Response</label>
+          <textarea
+            name="response"
+            rows="6"
+            placeholder="Type your response here..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          ><%= contact.response || '' %></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+        >
+          Send Response
+        </button>
+      </form>
+
+      <!-- Previous Response -->
+      <% if (contact.response) { %>
+        <div class="mt-8 pt-8 border-t border-gray-200">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Previous Response</h3>
+          <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+            <p class="text-gray-700 whitespace-pre-wrap"><%= contact.response %></p>
+            <p class="text-sm text-gray-600 mt-4">
+              Responded by: <strong><%= contact.respondedBy ? contact.respondedBy.name : 'Unknown' %></strong>
+              on <%= new Date(contact.respondedAt).toLocaleDateString() %>
+            </p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form
+        action="/admin/contacts/<%= contact._id %>?_method=DELETE"
+        method="POST"
+      >
+        <button
+          type="submit"
+          class="w-full px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+          onclick="return confirm('Delete this message?')"
+        >
+          Delete Message
+        </button>
+      </form>
+      <a
+        href="/admin/contacts"
+        class="w-full px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition text-center"
+      >
+        Back to List
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,139 @@
+<%- layout('layouts/boilerplate') %>
+
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Contact Form Submissions</h1>
+      <a href="/admin" class="text-blue-600 hover:underline">← Dashboard</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-gray-600 text-sm">Total Messages</p>
+        <p class="text-2xl font-bold text-blue-600"><%= totalContacts %></p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-gray-600 text-sm">Unread</p>
+        <p class="text-2xl font-bold text-red-600"><%= unreadCount %></p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-gray-600 text-sm">This Page</p>
+        <p class="text-2xl font-bold text-green-600"><%= contacts.length %></p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+      <form method="GET" action="/admin/contacts" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <select
+            name="status"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">All Status</option>
+            <option value="New" <%= status === 'New' ? 'selected' : '' %>>New</option>
+            <option value="In Progress" <%= status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+            <option value="Resolved" <%= status === 'Resolved' ? 'selected' : '' %>>Resolved</option>
+            <option value="Closed" <%= status === 'Closed' ? 'selected' : '' %>>Closed</option>
+          </select>
+          <select
+            name="category"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">All Categories</option>
+            <option value="General" <%= category === 'General' ? 'selected' : '' %>>General</option>
+            <option value="Support" <%= category === 'Support' ? 'selected' : '' %>>Support</option>
+            <option value="Complaint" <%= category === 'Complaint' ? 'selected' : '' %>>Complaint</option>
+            <option value="Suggestion" <%= category === 'Suggestion' ? 'selected' : '' %>>Suggestion</option>
+            <option value="Other" <%= category === 'Other' ? 'selected' : '' %>>Other</option>
+          </select>
+          <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            Filter
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Contacts List -->
+    <% if (contacts.length > 0) { %>
+      <div class="bg-white rounded-lg shadow overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold">From</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Subject</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Category</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Status</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Date</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% contacts.forEach(contact => { %>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="px-6 py-4">
+                  <div>
+                    <p class="font-semibold text-gray-800"><%= contact.name %></p>
+                    <p class="text-sm text-gray-600"><%= contact.email %></p>
+                  </div>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="text-gray-700"><%= contact.subject.substring(0, 40) %>...</p>
+                  <% if (!contact.isRead) { %>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Unread</span>
+                  <% } %>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-1 bg-gray-200 text-gray-800 rounded text-sm">
+                    <%= contact.category %>
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <% const statusColors = { 'New': 'bg-blue-100 text-blue-800', 'In Progress': 'bg-yellow-100 text-yellow-800', 'Resolved': 'bg-green-100 text-green-800', 'Closed': 'bg-gray-100 text-gray-800' } %>
+                  <span class="px-3 py-1 <%= statusColors[contact.status] %> rounded-full text-sm">
+                    <%= contact.status %>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-600">
+                  <%= new Date(contact.createdAt).toLocaleDateString() %>
+                </td>
+                <td class="px-6 py-4">
+                  <a
+                    href="/admin/contacts/<%= contact._id %>"
+                    class="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
+                  >
+                    View
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <% if (totalPages > 1) { %>
+        <div class="flex justify-center gap-2 mt-8">
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <% if (i === currentPage) { %>
+              <span class="px-4 py-2 bg-blue-600 text-white rounded"><%= i %></span>
+            <% } else { %>
+              <a
+                href="/admin/contacts?page=<%= i %><%= status ? `&status=${status}` : '' %><%= category ? `&category=${category}` : '' %>"
+                class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400"
+              >
+                <%= i %>
+              </a>
+            <% } %>
+          <% } %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="bg-white rounded-lg shadow p-8 text-center">
+        <p class="text-gray-600 text-lg">No contact submissions found</p>
+      </div>
+    <% } %>
+  </div>
+</div>

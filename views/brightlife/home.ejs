@@ -262,7 +262,8 @@
           slug: 'understanding-allopathic-medicines',
           category: 'Medication Guide',
           readTime: '4 min read',
-          date: 'Mar 15, 2024'
+          date: 'Mar 15, 2024',
+          imageUrl: buildCardArt('Understanding Allopathic Medicines', '#16a34a', '#0f766e', '💊', 'Medicine Guide')
         },
         {
           id: 3,
@@ -272,7 +273,8 @@
           slug: 'surgical-item-sterilization',
           category: 'Surgical Care',
           readTime: '6 min read',
-          date: 'Mar 10, 2024'
+          date: 'Mar 10, 2024',
+          imageUrl: buildCardArt('Surgical Item Sterilization', '#475569', '#0f172a', '🩺', 'Sterile Tools')
         },
         {
           id: 2,
@@ -282,7 +284,8 @@
           slug: 'first-aid-kit-essentials',
           category: 'First Aid',
           readTime: '5 min read',
-          date: 'Mar 5, 2024'
+          date: 'Mar 5, 2024',
+          imageUrl: buildCardArt('First Aid Kit Essentials', '#0ea5e9', '#2563eb', '🧰', 'First Aid Kit')
         }
       ];
       const homeArticles =
@@ -361,21 +364,24 @@
           role: 'Regular Customer (3 years)',
           review: 'Genuine medicines and excellent service. The 24/7 availability helped during emergencies.',
           rating: 5,
-          date: '2 weeks ago'
+          date: '2 weeks ago',
+          avatar: 'https://loremflickr.com/400/400/indian,man,portrait?lock=309'
         },
         {
           name: 'Dr. Priya Sharma',
           role: 'General Physician',
           review: 'I recommend BrightLife to my patients. Their surgical supplies are always sterile and reliable.',
           rating: 5,
-          date: '1 month ago'
+          date: '1 month ago',
+          avatar: 'https://loremflickr.com/400/400/indian,woman,doctor,portrait?lock=310'
         },
         {
           name: 'Amit Patel',
           role: 'Hospital Administrator',
           review: 'Bulk orders for surgical items are always delivered on time with proper documentation.',
           rating: 4,
-          date: '3 weeks ago'
+          date: '3 weeks ago',
+          avatar: 'https://loremflickr.com/400/400/indian,professional,portrait?lock=311'
         }
       ] %>
       
@@ -395,9 +401,12 @@
 
           <!-- Reviewer Info -->
           <div class="flex items-center justify-between">
-            <div>
-              <h4 class="font-bold text-gray-900 dark:text-white"><%= review.name %></h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400"><%= review.role %></p>
+            <div class="flex items-center gap-3">
+              <img src="<%= review.avatar %>" alt="<%= review.name %>" class="w-11 h-11 rounded-full object-cover border border-gray-200 dark:border-gray-700" loading="lazy" referrerpolicy="no-referrer" />
+              <div>
+                <h4 class="font-bold text-gray-900 dark:text-white"><%= review.name %></h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400"><%= review.role %></p>
+              </div>
             </div>
             <span class="text-sm text-gray-500 dark:text-gray-500"><%= review.date %></span>
           </div>

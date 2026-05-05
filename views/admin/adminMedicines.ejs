@@ -1,0 +1,148 @@
+<%- layout('layouts/boilerplate') %>
+
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Medicine Management</h1>
+      <div class="space-x-2">
+        <a href="/admin/medicines/new" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+          + Add Medicine
+        </a>
+        <a href="/admin" class="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+          Dashboard
+        </a>
+      </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+      <form method="GET" action="/admin/medicines" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input
+            type="text"
+            name="search"
+            placeholder="Search medicines..."
+            value="<%= search %>"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <select
+            name="category"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">All Categories</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+          <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            Search
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Medicines Table -->
+    <% if (medicines.length > 0) { %>
+      <div class="bg-white rounded-lg shadow overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Name</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Category</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Price</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Stock</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Comments</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Status</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% medicines.forEach(medicine => { %>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="px-6 py-4">
+                  <p class="font-semibold text-gray-800"><%= medicine.name %></p>
+                  <p class="text-sm text-gray-600"><%= medicine.genericName %></p>
+                </td>
+                <td class="px-6 py-4 text-gray-700"><%= medicine.category %></td>
+                <td class="px-6 py-4 text-gray-700">₹<%= medicine.price %></td>
+                <td class="px-6 py-4">
+                  <span class="<%= medicine.stock > 0 ? 'text-green-600' : 'text-red-600' %> font-semibold">
+                    <%= medicine.stock %>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-gray-700">
+                  <%= medicine.totalComments || 0 %>
+                  <% if (medicine.totalComments > 0) { %>
+                    <a href="/admin/medicines/<%= medicine._id %>/view" class="text-blue-600 text-xs hover:underline">
+                      View
+                    </a>
+                  <% } %>
+                </td>
+                <td class="px-6 py-4">
+                  <% if (medicine.isAvailable) { %>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Available</span>
+                  <% } else { %>
+                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Unavailable</span>
+                  <% } %>
+                </td>
+                <td class="px-6 py-4 space-x-2">
+                  <a
+                    href="/admin/medicines/<%= medicine._id %>/view"
+                    class="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
+                  >
+                    Details
+                  </a>
+                  <a
+                    href="/admin/medicines/<%= medicine._id %>/edit"
+                    class="px-3 py-1 bg-yellow-600 text-white rounded text-sm hover:bg-yellow-700"
+                  >
+                    Edit
+                  </a>
+                  <form
+                    action="/admin/medicines/<%= medicine._id %>?_method=DELETE"
+                    method="POST"
+                    style="display: inline"
+                  >
+                    <button
+                      type="submit"
+                      class="px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
+                      onclick="return confirm('Delete this medicine?')"
+                    >
+                      Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <% if (totalPages > 1) { %>
+        <div class="flex justify-center gap-2 mt-8">
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <% if (i === currentPage) { %>
+              <span class="px-4 py-2 bg-blue-600 text-white rounded"><%= i %></span>
+            <% } else { %>
+              <a
+                href="/admin/medicines?page=<%= i %><%= search ? `&search=${search}` : '' %><%= category ? `&category=${category}` : '' %>"
+                class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400"
+              >
+                <%= i %>
+              </a>
+            <% } %>
+          <% } %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="bg-white rounded-lg shadow p-8 text-center">
+        <p class="text-gray-600 text-lg mb-4">No medicines found</p>
+        <a href="/admin/medicines/new" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+          Add First Medicine
+        </a>
+      </div>
+    <% } %>
+  </div>
+</div>

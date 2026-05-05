@@ -27,6 +27,9 @@ const userRouter = require("./routes/user.js");
 const resetRout = require("./routes/authRoutes.js");
 const productsRouter = require("./routes/products.js");
 const productsController = require("./controllers/products.js");
+const medicineRouter = require("./routes/medicines.js");
+const adminRouter = require("./routes/admin.js");
+const blogRouter = require("./routes/blog.js");
 
 const dbUrl = process.env.ATLUSDB_URL || process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/initialweb";
 
@@ -230,6 +233,9 @@ app.use("/products", productsRouter);
 app.use("/", userRouter);
 app.use("/", homeRouter);
 app.use("/", resetRout);
+app.use("/", medicineRouter);
+app.use("/", adminRouter);
+app.use("/", blogRouter);
 
 app.all(/.*/, (req, res, next) => {
   next(new ExpressError(404, "Page not found!"));
